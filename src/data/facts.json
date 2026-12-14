@@ -1,0 +1,169 @@
+{
+  "splits": {
+    "train": 11514,
+    "validation": 2033,
+    "test": 2974
+  },
+  "domains": [
+    {
+      "name": "alarm",
+      "train": 390,
+      "test": 96,
+      "acc": 88.54
+    },
+    {
+      "name": "audio",
+      "train": 290,
+      "test": 62,
+      "acc": 79.03
+    },
+    {
+      "name": "calendar",
+      "train": 1688,
+      "test": 402,
+      "acc": 88.06
+    },
+    {
+      "name": "cooking",
+      "train": 211,
+      "test": 72,
+      "acc": 79.17
+    },
+    {
+      "name": "datetime",
+      "train": 402,
+      "test": 103,
+      "acc": 90.29
+    },
+    {
+      "name": "email",
+      "train": 953,
+      "test": 271,
+      "acc": 90.04
+    },
+    {
+      "name": "general",
+      "train": 652,
+      "test": 189,
+      "acc": 56.08
+    },
+    {
+      "name": "iot",
+      "train": 769,
+      "test": 220,
+      "acc": 80.91
+    },
+    {
+      "name": "lists",
+      "train": 539,
+      "test": 142,
+      "acc": 85.21
+    },
+    {
+      "name": "music",
+      "train": 332,
+      "test": 81,
+      "acc": 67.9
+    },
+    {
+      "name": "news",
+      "train": 503,
+      "test": 124,
+      "acc": 85.48
+    },
+    {
+      "name": "play",
+      "train": 1377,
+      "test": 387,
+      "acc": 86.3
+    },
+    {
+      "name": "qa",
+      "train": 1183,
+      "test": 288,
+      "acc": 80.56
+    },
+    {
+      "name": "recommendation",
+      "train": 433,
+      "test": 94,
+      "acc": 76.6
+    },
+    {
+      "name": "social",
+      "train": 391,
+      "test": 106,
+      "acc": 84.91
+    },
+    {
+      "name": "takeaway",
+      "train": 257,
+      "test": 57,
+      "acc": 82.46
+    },
+    {
+      "name": "transport",
+      "train": 571,
+      "test": 124,
+      "acc": 83.06
+    },
+    {
+      "name": "weather",
+      "train": 573,
+      "test": 156,
+      "acc": 94.23
+    }
+  ],
+  "slots": 55,
+  "params": 2410742,
+  "bytes": 4814742,
+  "oov": 1.48,
+  "test": {
+    "intent_acc": 83.15,
+    "slot_f1": 61.11,
+    "joint_acc": 53.36
+  },
+  "bare": {
+    "intent_acc": 18.49,
+    "slot_f1": 10.58,
+    "joint_acc": 8.2
+  },
+  "misses": [
+    {
+      "text": "gửi trả lời nếu nó rất quan trọng",
+      "gold": "email_query",
+      "pred": "email_sendemail",
+      "prob": 1.0
+    },
+    {
+      "text": "đọc thư điện tử",
+      "gold": "email_sendemail",
+      "pred": "email_query",
+      "prob": 1.0
+    },
+    {
+      "text": "phát ca sĩ mỹ tâm series live concert",
+      "gold": "play_radio",
+      "pred": "play_music",
+      "prob": 0.999
+    },
+    {
+      "text": "làm ơn phát playback đó của audiobook",
+      "gold": "play_audiobook",
+      "pred": "play_music",
+      "prob": 0.999
+    },
+    {
+      "text": "hiện cho tôi những sự kiện gần đây",
+      "gold": "news_query",
+      "pred": "recommendation_events",
+      "prob": 0.998
+    },
+    {
+      "text": "tiếp tục nói chuyện ngọt ngào với tôi",
+      "gold": "general_quirky",
+      "pred": "play_audiobook",
+      "prob": 0.998
+    }
+  ]
+}

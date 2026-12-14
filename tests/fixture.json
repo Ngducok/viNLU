@@ -1,0 +1,81 @@
+[
+  {
+    "text": "đặt báo thức lúc 6 giờ sáng mai",
+    "intent": "alarm_set",
+    "prob": 0.99911,
+    "tags": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-time",
+      "I-time",
+      "I-time",
+      "B-date"
+    ]
+  },
+  {
+    "text": "thời tiết ở hà nội ngày mai thế nào",
+    "intent": "weather_query",
+    "prob": 0.99988,
+    "tags": [
+      "O",
+      "O",
+      "O",
+      "B-place_name",
+      "I-place_name",
+      "B-date",
+      "I-date",
+      "O",
+      "O"
+    ]
+  },
+  {
+    "text": "bật nhạc không lời",
+    "intent": "play_music",
+    "prob": 0.98145,
+    "tags": [
+      "O",
+      "O",
+      "O",
+      "O"
+    ]
+  },
+  {
+    "text": "cho tôi biết tin tức hôm nay",
+    "intent": "news_query",
+    "prob": 0.98962,
+    "tags": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-date",
+      "I-date"
+    ]
+  },
+  {
+    "text": "dat bao thuc luc sau gio sang",
+    "intent": "calendar_remove",
+    "prob": 0.75655,
+    "tags": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O"
+    ]
+  },
+  {
+    "text": "xyz qwe",
+    "intent": "calendar_remove",
+    "prob": 0.12331,
+    "tags": [
+      "O",
+      "O"
+    ]
+  }
+]
