@@ -2,14 +2,24 @@ import os
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import RedirectResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 from nlu import Model, split
 
+
+class Utf8(JSONResponse):
+    media_type = "application/json; charset=utf-8"
+
+
 HERE = Path(__file__).resolve().parent
 model = Model(os.environ.get("NLU_MODEL", HERE.parent / "public" / "model"))
-app = FastAPI(title="ViNLU API", version="1.0.0", description="BiLSTM joint intent + slot cho tiếng Việt (MASSIVE vi-VN)")
+app = FastAPI(
+    title="ViNLU API",
+    version="1.0.0",
+    description="BiLSTM joint intent + slot cho tiếng Việt (MASSIVE vi-VN)",
+    default_response_class=Utf8,
+)
 
 
 class Ask(BaseModel):

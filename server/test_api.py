@@ -54,6 +54,10 @@ def test_rejects_bad_input(payload):
     assert client.post("/predict", json=payload).status_code == 422
 
 
+def test_declares_utf8():
+    assert ask("bật đèn").headers["content-type"] == "application/json; charset=utf-8"
+
+
 def test_info_and_health():
     assert client.get("/health").json() == {"ok": True}
     assert client.get("/info").json()["intents"] == 60
