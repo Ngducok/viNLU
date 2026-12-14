@@ -19,6 +19,13 @@ if not exist ".venv\Scripts\python.exe" (
 
 ".venv\Scripts\python.exe" -m pip install -q --disable-pip-version-check -r requirements.txt || goto fail
 
+".venv\Scripts\python.exe" -c "import socket, sys; sys.exit(socket.socket().connect_ex(('127.0.0.1', int(sys.argv[1]))) == 0)" %PORT%
+if errorlevel 1 (
+  echo Cong %PORT% dang bi chuong trinh khac dung, co the API da mo o mot cua so khac.
+  echo Dong chuong trinh do roi chay lai, hoac dat bien PORT sang so khac, vi du 8001.
+  goto fail
+)
+
 echo.
 echo API dang chay tai http://127.0.0.1:%PORT%  ^(trang thu: /docs^)
 echo Dong cua so nay hoac bam Ctrl+C de tat.
