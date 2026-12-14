@@ -103,7 +103,7 @@ def main():
 
     vocab = set(meta["vocab"])
     tokens = [t for ex in test for t in ex["tokens"]]
-    biases = sum(int(np.prod(t["shape"])) for t in meta["tensors"] if t["name"].endswith(".b"))
+    fused = sum(int(np.prod(t["shape"])) for t in meta["tensors"] if t["name"].startswith("l") and t["name"].endswith(".b"))
 
     facts = {
         "splits": {k: len(v) for k, v in splits.items()},
@@ -112,7 +112,7 @@ def main():
             for d in sorted({n.split("_")[0] for n in meta["intents"]})
         ],
         "slots": len({t[2:] for t in meta["tags"] if t != "O"}),
-        "params": int(sum(v.size for v in w.values())) + biases,
+        "params": int(sum(v.size for v in w.values())) + fused,
         "bytes": (Path(args.model) / "weights.bin").stat().st_size,
         "oov": round(100 * sum(t not in vocab for t in tokens) / len(tokens), 2),
         "test": base,
